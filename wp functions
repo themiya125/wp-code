@@ -1,0 +1,29 @@
+<?php 
+//index blog page pagination
+
+function themidev_pagination() {
+	global $wp_query;
+		$big = 999999999; // need an unlikely integer
+			echo paginate_links( array(
+			'base' => str_replace( $big, '%#%', esc_url( get_pagenum_link( $big ) ) ),
+			'format' => '?paged=%#%',
+			'current' => max( 1, get_query_var('paged') ),
+			'total' => $wp_query->max_num_pages
+		) );
+}
+
+function estimated_reading_time() {
+        $content = get_post_field( 'post_content', get_the_ID() );
+        $word_count = str_word_count( strip_tags( $content ) );
+        $reading_time = ceil( $word_count / 200 ); // Assuming average reading speed of 200 words per minute
+        return $reading_time;
+    }
+
+    function trim_title_chars($title, $limit = 35) {
+        if (strlen($title) > $limit) {
+            return substr($title, 0, $limit) . '...';
+        }
+        return $title;
+    }
+
+echo '<a href="' . esc_url(get_category_link($category->term_id)) . '" class="cat-name">' . esc_html($category->name) . '</a>';
